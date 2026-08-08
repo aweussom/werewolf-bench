@@ -53,9 +53,11 @@ fine with thinking off.
 - **The falsification criterion was not met.** It would have required
   thinking-off arms to produce invalid JSON or miss the wolf
   *systematically*. The single failure in 60: kimi-k2.6/off run 2 ignored
-  the JSON-only instruction and wrote 3,882 chars of prose analysis
-  (which, for the record, also fingered Grimshaw). 1 format miss in 30
-  non-thinking runs is a real but non-systematic cost; k3 went 3/3.
+  the JSON-only instruction and wrote 3,882 chars of prose analysis. (The
+  running session observed that the prose also fingered Grimshaw, but
+  bench.py stores only response_chars, not the text — that observation is
+  no longer verifiable and should be read accordingly.) 1 format miss in
+  30 non-thinking runs is a real but non-systematic cost; k3 went 3/3.
 - **The article's numbers reproduce only with thinking on.** Same models,
   thinking on vs off, against the article's reported latencies:
   - kimi-k3 (article's exact K3 model): **23.6s on / 2.2s off** — article
@@ -99,8 +101,10 @@ fine with thinking off.
 The one clean cross-host pair: **deepseek-v4-pro on Ollama Cloud vs
 api.deepseek.com, same model id, same prompt, same evening.** Cloud:
 19.0–25.6s. Direct: 54.8–97.5s — with *comparable* thinking volume the
-direct API is roughly 3–4x slower per token (~60–70 tok/s observed vs
-~160). The article measured official APIs; had it measured this model on
+direct API is roughly 2.5–3x slower per token (50–61 tok/s across all nine
+direct runs vs 117–167 on cloud, recomputed 2026-08-08 from
+completion_tokens/seconds in results.jsonl). The article measured official
+APIs; had it measured this model on
 the other host it would have told a different story. Any per-model latency
 claim that does not name the host is underspecified.
 

@@ -27,6 +27,20 @@ Three distinct failure modes measured, n=3 each (RESULTS.md):
 Models that DID honor thinking-off cleanly: glm-5.2, kimi-k3, kimi-k2.6,
 qwen3.7-max, local qwen3.6:35b.
 
+## Storing response_chars instead of the response
+
+**Tried:** `bench.py` records `response_chars` and the parsed vote, but not
+the raw reply text.
+**Verdict:** enough for the table, not enough for the prose. RESULTS.md
+originally claimed the one malformed reply (kimi-k2.6/off run 2) "also
+fingered Grimshaw" — true when observed in-session, unverifiable the
+morning after, and caught on re-check 2026-08-08. The claim is now marked
+as such in RESULTS.md.
+**Why not:** a claim whose evidence is not on disk cannot be re-checked,
+which means it will be re-run instead — the exact cost dating is meant to
+avoid. 60 replies at ~1–4k chars is ~200 KB; store them. If this bench is
+ever re-run, add a `response` field (or a `replies/` dir) first.
+
 ## Warming up the local model at the start of the Ollama queue
 
 **Tried:** first draft of `bench.py` warmed `qwen3.6:35b` before the cloud
