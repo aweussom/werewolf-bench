@@ -58,13 +58,14 @@ what it was asked — see "The knobs lie" below.
 dominated by reasoning budget, not serving speed, and the vote task works
 fine with thinking off.
 
-- **Every arm found the wolf.** 59/60 runs produced valid JSON naming
-  Grimshaw — including every genuinely-thinking-free run at 0.6–2.9s.
-  Thinking bought *zero* additional accuracy on this task; there was no
-  accuracy left to buy.
+- **Every arm found the wolf.** 80/81 runs (59/60 first pass, 21/21
+  addendum) produced valid JSON naming Grimshaw — including every
+  genuinely-thinking-free run, 0.6s (local qwen) to 5.3s (claude/high,
+  0 reasoning tokens). Thinking bought *zero* additional accuracy on this
+  task; there was no accuracy left to buy.
 - **The falsification criterion was not met.** It would have required
   thinking-off arms to produce invalid JSON or miss the wolf
-  *systematically*. The single failure in 60: kimi-k2.6/off run 2 ignored
+  *systematically*. The single failure in 81: kimi-k2.6/off run 2 ignored
   the JSON-only instruction and wrote 3,882 chars of prose analysis. (The
   running session observed that the prose also fingered Grimshaw, but
   bench.py stores only response_chars, not the text — that observation is
