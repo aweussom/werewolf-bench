@@ -1,12 +1,17 @@
 # RESULTS — werewolf-bench
 
 Run 2026-08-08, evening. One prompt (`transcript.txt`, 36,281 chars, ~8.9k
-tokens by every backend's own count), 20 arm-variants, 3 runs each, 60 calls,
-all non-streamed, timeout 300s, wall clock measured around the HTTP call.
-Providers ran in parallel threads; everything through the local Ollama daemon
-(cloud and local alike) ran strictly serial. Scoring was mechanical: valid
-JSON (lenient only about ```json fences), vote is an alive player, vote is
-the planted wolf (Grimshaw). Zero timeouts, zero errors, zero empty replies.
+tokens by every backend's own count), 3 runs per variant, all non-streamed,
+timeout 300s, wall clock measured around the HTTP call. First pass: 20
+arm-variants, 60 calls. Addendum later the same evening, same prompt bytes:
+gpt-5-mini direct and gpt-5.6-terra (replacing the agentry relay arm as the
+Western comparators) and claude-opus-5 via OpenRouter — 7 more variants, 21
+calls, 81 total. Addendum rows in results.jsonl store the raw reply text;
+the first 60 do not (see TODONT.md). Providers ran in parallel threads;
+everything through the local Ollama daemon (cloud and local alike) ran
+strictly serial. Scoring was mechanical: valid JSON (lenient only about
+```json fences), vote is an alive player, vote is the planted wolf
+(Grimshaw). Zero timeouts, zero errors, zero empty replies.
 
 ## The table
 
@@ -22,6 +27,12 @@ thinking chars in the response — never what the request asked for.
 | kimi-k3 | off | 2.2 | 1.9–2.8 | 3/3 | 3/3 | 0 | – |
 | luna | high | 2.5 | 2.2–4.0 | 3/3 | 3/3 | 0 | 134 |
 | kimi-k2.6 | off | 2.9 | 1.6–10.1 | 2/3 | 2/3 | 0 | – |
+| terra | low | 3.2 | 3.0–4.1 | 3/3 | 3/3 | 0 | 112 |
+| terra | high | 3.5 | 3.3–4.5 | 3/3 | 3/3 | 0 | 158 |
+| claude-opus-5 | off | 4.9 | 4.5–5.1 | 3/3 | 3/3 | 0 | 0 |
+| claude-opus-5 | default | 5.1 | 5.1–6.0 | 3/3 | 3/3 | 0 | 0 |
+| gpt5-mini | low | 5.3 | 4.7–6.4 | 3/3 | 3/3 | 0 (not exposed) | 256 |
+| claude-opus-5 | high* | 5.3 | 4.1–6.8 | 3/3 | 3/3 | 0 | 0 |
 | glm-5.2 | on | 10.1 | 8.8–12.2 | 3/3 | 3/3 | 3,556 | – |
 | minimax-m3 | off* | 10.3 | 7.3–18.3 | 3/3 | 3/3 | 4,904 | – |
 | qwen-local | on | 10.4 | 8.3–11.2 | 3/3 | 3/3 | 9,107 | – |
@@ -33,6 +44,7 @@ thinking chars in the response — never what the request asked for.
 | agentry | server-high | 38.0 | 37.8–50.5 | 3/3 | 3/3 | 0 (not exposed) | – |
 | kimi-k2.6 | on | 50.8 | 20.0–57.7 | 3/3 | 3/3 | 26,240 | – |
 | deepseek-pro-direct | none* | 54.8 | 52.3–57.7 | 3/3 | 3/3 | 12,748 | 3,182 |
+| gpt5-mini | high | 84.9 | 59.4–100.6 | 3/3 | 3/3 | 0 (not exposed) | 5,376 |
 | deepseek-pro-direct | high* | 88.9 | 56.8–99.7 | 3/3 | 3/3 | 20,538 | 5,077 |
 | deepseek-pro-direct | low* | 97.5 | 95.1–149.9 | 3/3 | 3/3 | 20,521 | 5,040 |
 
@@ -68,6 +80,9 @@ fine with thinking off.
     "off" still thought 4,904 chars median, see below. Article said 25–30s.
   - deepseek-v4-pro via Ollama Cloud (article's exact model, different
     host): **19.0–25.6s** — article said 14–22s direct.
+  - claude-opus-5 via OpenRouter (article's exact headline model, added in
+    the addendum): **5.1s median at default (adaptive)** — article said
+    5.9–7.8s. Replicated, and it spent *zero* reasoning tokens doing it.
 
   So the 3–15x latency spread the article attributed to the models is,
   on this task, almost entirely the thinking budget — plus, for DeepSeek,
@@ -92,7 +107,19 @@ fine with thinking off.
 - **Luna's knob is real but the model barely uses it:** 27 reasoning
   tokens at low, 134 at high, ~2s either way. That is the same adaptive
   behaviour the article measured on Claude (220–387 tokens total), and it
-  is what "thinking when the task deserves it" looks like.
+  is what "thinking when the task deserves it" looks like. Terra is the
+  same shape: 112 vs 158 median reasoning tokens, 3.2s vs 3.5s.
+- **gpt-5-mini's knob is real and enormous:** 256 reasoning tokens and
+  5.3s at low; 4,096–6,464 tokens and 59–101s at high. Same family as
+  luna/terra, but the small model pinned high out-thinks every Chinese
+  arm's wall clock. Effort pinning, not provenance, makes a model slow.
+- **claude-opus-5 spent 0 reasoning tokens in every variant** — off,
+  default, and effort=high alike (4.9/5.1/5.3s medians; usage reports
+  reasoning_tokens=0). Either Opus 5's adaptive layer decides this task
+  needs none even when offered a high budget, or OpenRouter did not
+  forward the reasoning config to Anthropic — indistinguishable through
+  this transport, so the high variant carries a `*`. Whichever it is, the
+  article's Claude numbers are what a no-thinking pass looks like.
 - Honorable mentions: glm-5.2, kimi-k3, kimi-k2.6, qwen-max and local
   qwen3.6 all honored thinking-off cleanly (0 chars).
 
@@ -114,8 +141,10 @@ claim that does not name the host is underspecified.
   run-to-run latency spread (e.g. minimax off 7.3–18.3s) is the model
   choosing different thinking lengths per run, not network noise.
 - agentry (gpt-5-mini, server fixed at reasoning=high) took 38–50s and
-  exposed no usage — consistent with a large hidden reasoning budget on a
-  small model. Its three runs were all correct.
+  exposed no usage. The addendum explains it: the same model direct on
+  api.openai.com at effort=high took 59–101s spending ~4–6.5k reasoning
+  tokens, and 5.3s at low. agentry's latency was the pinned knob all
+  along; the arm is superseded by gpt5-mini and kept only as data.
 - The predicted DeepSeek empty-reply failure mode (models.ini,
   2026-08-03: high effort + tight output cap → HTTP 200, empty body) did
   **not** appear: 16k output headroom left room for both the ~20k chars
@@ -129,10 +158,11 @@ claim that does not name the host is underspecified.
   added mid-plan); qwen3.7-max stands in for the article's 3.8 Max.
   minimax-m3, kimi-k3 and deepseek-v4-pro are the article's exact model
   ids.
-- **No Anthropic arm** (no key on this machine); luna and agentry are the
-  Western comparators. The article's Claude 5 Opus 5.9–7.8s baseline has
-  no direct replication here — though luna at 1.8–2.5s plays the same
-  adaptive role.
+- **The Claude arm goes via OpenRouter, not Anthropic's own API** (no
+  Anthropic key on this machine). That adds a proxy hop and means the
+  reasoning-config caveat above cannot be resolved here. The article's
+  5.9–7.8s Claude 5 Opus baseline still replicated (5.1s median default),
+  but on a different transport than the article used.
 - **One prompt, one scenario, n=3.** This ranks configurations *on this
   task*; it does not rank models. The task turned out easy enough that
   every configuration solves it — which is itself the finding, but a
@@ -149,7 +179,9 @@ claim that does not name the host is underspecified.
   for it) because flex can queue and this is a latency test.
 - deepseek-pro-cloud runs were billed to the flat-rate Ollama subscription;
   kimi-k3 to the $5 "Extra Usage" balance (a few cents used); DeepSeek
-  direct spent well under $0.10 of the ~$5.64 wallet.
+  direct spent well under $0.10 of the ~$5.64 wallet; the nine
+  claude-opus-5 calls roughly $0.50 of the prepaid OpenRouter balance
+  ($5/M in, ~9k tokens per call).
 
 ## What would change this verdict
 

@@ -178,6 +178,22 @@ def build_arms(keys):
             {"max_tokens": 16000,
              "extra_body": {"reasoning": {"effort": "high"}}})),
     ]
+    # The article's headline model, added 2026-08-08 after the first full
+    # run. Via OpenRouter (prepaid; no Anthropic key on this machine).
+    # "default" sends no reasoning field = adaptive thinking, which is the
+    # article's own Claude configuration.
+    groups["openrouter"] += [
+        ("claude-opus-5", "off", lambda p: call_openai_sdk(
+            orc, "anthropic/claude-opus-5", p,
+            {"max_tokens": 16000,
+             "extra_body": {"reasoning": {"enabled": False}}})),
+        ("claude-opus-5", "default", lambda p: call_openai_sdk(
+            orc, "anthropic/claude-opus-5", p, {"max_tokens": 16000})),
+        ("claude-opus-5", "high", lambda p: call_openai_sdk(
+            orc, "anthropic/claude-opus-5", p,
+            {"max_tokens": 16000,
+             "extra_body": {"reasoning": {"effort": "high"}}})),
+    ]
 
     # Luna: NO temperature, NO service_tier=flex (latency test; deliberate
     # deviation from models.ini, noted in RESULTS.md).
@@ -185,6 +201,21 @@ def build_arms(keys):
     groups["openai"] = [
         ("luna", eff, lambda p, e=eff: call_openai_sdk(
             oac, "gpt-5.6-luna", p,
+            {"max_completion_tokens": 16000, "reasoning_effort": e}))
+        for eff in ("low", "high")
+    ]
+    # Direct replacement for the agentry arm (added 2026-08-08 after the
+    # first full run): same model family, but with the effort knob actually
+    # variable, usage exposed, and no relay in the path.
+    groups["openai"] += [
+        ("gpt5-mini", eff, lambda p, e=eff: call_openai_sdk(
+            oac, "gpt-5-mini", p,
+            {"max_completion_tokens": 16000, "reasoning_effort": e}))
+        for eff in ("low", "high")
+    ]
+    groups["openai"] += [
+        ("terra", eff, lambda p, e=eff: call_openai_sdk(
+            oac, "gpt-5.6-terra", p,
             {"max_completion_tokens": 16000, "reasoning_effort": e}))
         for eff in ("low", "high")
     ]
@@ -238,14 +269,16 @@ def run_one(arm, variant, fn, prompt, key, run_no, out_path):
                         "correct_wolf": correct, "vote": vote,
                         "response_chars": len(res["text"]),
                         "error": last_err})  # keep a first-attempt failure
-            row.pop("text")
+            # Raw reply stays on disk (TODONT.md: a claim whose evidence is
+            # not on disk cannot be re-checked).
+            row["response"] = row.pop("text")
             emit(out_path, row)
             return
         except Exception as e:
             last_err = f"attempt {attempt}: {type(e).__name__}: {e}"[:500]
     row.update({"ok_json": False, "legal_vote": False, "correct_wolf": False,
                 "vote": None, "error": last_err})
-    row.pop("text", None)
+    row["response"] = row.pop("text", None)
     emit(out_path, row)
 
 

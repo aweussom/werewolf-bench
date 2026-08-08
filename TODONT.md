@@ -41,6 +41,19 @@ which means it will be re-run instead — the exact cost dating is meant to
 avoid. 60 replies at ~1–4k chars is ~200 KB; store them. If this bench is
 ever re-run, add a `response` field (or a `replies/` dir) first.
 
+## Using agentry as the Western small-model comparator
+
+**Tried:** an `agentry` arm (local relay on :8765, gpt-5-mini, reasoning
+fixed at high server-side) in the first full run, 2026-08-08.
+**Verdict:** works, but the numbers are unattributable — superseded the
+same evening by a direct `gpt5-mini` arm on api.openai.com.
+**Why not:** the relay exposes no usage, the effort knob cannot be
+varied, and the relay's own overhead is unknown, so its 38–50s could not
+be decomposed. The direct arm decomposed it immediately: 5.3s at
+effort=low vs 59–101s at high (~4–6.5k reasoning tokens) — the latency
+was the pinned knob, not the relay or the model. The agentry rows stay in
+results.jsonl as data; don't add relay arms to a latency bench again.
+
 ## Warming up the local model at the start of the Ollama queue
 
 **Tried:** first draft of `bench.py` warmed `qwen3.6:35b` before the cloud
