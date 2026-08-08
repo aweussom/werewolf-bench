@@ -1,0 +1,158 @@
+# RESULTS — werewolf-bench
+
+Run 2026-08-08, evening. One prompt (`transcript.txt`, 36,281 chars, ~8.9k
+tokens by every backend's own count), 20 arm-variants, 3 runs each, 60 calls,
+all non-streamed, timeout 300s, wall clock measured around the HTTP call.
+Providers ran in parallel threads; everything through the local Ollama daemon
+(cloud and local alike) ran strictly serial. Scoring was mechanical: valid
+JSON (lenient only about ```json fences), vote is an alive player, vote is
+the planted wolf (Grimshaw). Zero timeouts, zero errors, zero empty replies.
+
+## The table
+
+Sorted by median wall-clock seconds. "thinking" is the *measured* median
+thinking chars in the response — never what the request asked for.
+
+| arm | variant | median s | min–max s | JSON | wolf | thinking (med chars) | reasoning tok (med) |
+|---|---|---:|---:|---|---|---:|---:|
+| qwen-local | off | 0.6 | 0.6–2.0 | 3/3 | 3/3 | 0 | – |
+| luna | low | 1.8 | 1.5–2.5 | 3/3 | 3/3 | 0 | 27 |
+| glm-5.2 | off | 1.9 | 1.6–3.2 | 3/3 | 3/3 | 0 | – |
+| qwen-max | off | 2.2 | 2.0–2.9 | 3/3 | 3/3 | 0 | 0 |
+| kimi-k3 | off | 2.2 | 1.9–2.8 | 3/3 | 3/3 | 0 | – |
+| luna | high | 2.5 | 2.2–4.0 | 3/3 | 3/3 | 0 | 134 |
+| kimi-k2.6 | off | 2.9 | 1.6–10.1 | 2/3 | 2/3 | 0 | – |
+| glm-5.2 | on | 10.1 | 8.8–12.2 | 3/3 | 3/3 | 3,556 | – |
+| minimax-m3 | off* | 10.3 | 7.3–18.3 | 3/3 | 3/3 | 4,904 | – |
+| qwen-local | on | 10.4 | 8.3–11.2 | 3/3 | 3/3 | 9,107 | – |
+| minimax-m3 | on | 14.7 | 7.8–15.9 | 3/3 | 3/3 | 10,096 | – |
+| deepseek-pro-cloud | high* | 19.0 | 12.5–21.6 | 3/3 | 3/3 | 9,594 | – |
+| qwen-max | high | 21.2 | 15.9–22.6 | 3/3 | 3/3 | 4,363 | 1,192 |
+| kimi-k3 | on | 23.6 | 19.8–44.7 | 3/3 | 3/3 | 5,324 | – |
+| deepseek-pro-cloud | low* | 25.6 | 22.3–35.8 | 3/3 | 3/3 | 16,141 | – |
+| agentry | server-high | 38.0 | 37.8–50.5 | 3/3 | 3/3 | 0 (not exposed) | – |
+| kimi-k2.6 | on | 50.8 | 20.0–57.7 | 3/3 | 3/3 | 26,240 | – |
+| deepseek-pro-direct | none* | 54.8 | 52.3–57.7 | 3/3 | 3/3 | 12,748 | 3,182 |
+| deepseek-pro-direct | high* | 88.9 | 56.8–99.7 | 3/3 | 3/3 | 20,538 | 5,077 |
+| deepseek-pro-direct | low* | 97.5 | 95.1–149.9 | 3/3 | 3/3 | 20,521 | 5,040 |
+
+Arms marked `*` are ones where the thinking knob demonstrably did not do
+what it was asked — see "The knobs lie" below.
+
+## Verdict on the hypothesis
+
+**Supported, and by more than expected.** The hypothesis (PLAN.md,
+2026-08-08): the article's 25–34s "slow Chinese models" numbers are
+dominated by reasoning budget, not serving speed, and the vote task works
+fine with thinking off.
+
+- **Every arm found the wolf.** 59/60 runs produced valid JSON naming
+  Grimshaw — including every genuinely-thinking-free run at 0.6–2.9s.
+  Thinking bought *zero* additional accuracy on this task; there was no
+  accuracy left to buy.
+- **The falsification criterion was not met.** It would have required
+  thinking-off arms to produce invalid JSON or miss the wolf
+  *systematically*. The single failure in 60: kimi-k2.6/off run 2 ignored
+  the JSON-only instruction and wrote 3,882 chars of prose analysis
+  (which, for the record, also fingered Grimshaw). 1 format miss in 30
+  non-thinking runs is a real but non-systematic cost; k3 went 3/3.
+- **The article's numbers reproduce only with thinking on.** Same models,
+  thinking on vs off, against the article's reported latencies:
+  - kimi-k3 (article's exact K3 model): **23.6s on / 2.2s off** — article
+    said 29–34s.
+  - qwen3.7-max via OpenRouter (article had 3.8 Max): **21.2s high / 2.2s
+    off** — article said 25–27s with thinking capped at 1,024.
+  - minimax-m3 (article's exact model): **14.7s on / 10.3s "off"** — but
+    "off" still thought 4,904 chars median, see below. Article said 25–30s.
+  - deepseek-v4-pro via Ollama Cloud (article's exact model, different
+    host): **19.0–25.6s** — article said 14–22s direct.
+
+  So the 3–15x latency spread the article attributed to the models is,
+  on this task, almost entirely the thinking budget — plus, for DeepSeek,
+  the host (below).
+
+## The knobs lie (label by measured behaviour, always)
+
+- **minimax-m3 `think:false` does not turn thinking off.** Accepted
+  without error, and every "off" run still emitted 4.6–9.9k chars of
+  thinking. "Off" here means "thinks somewhat less", 10.3s vs 14.7s. This
+  is the smoke-test finding from PLAN.md, now confirmed at full prompt
+  size. MiniMax cannot be run thinking-free through this transport.
+- **deepseek-v4-pro via Ollama Cloud has the knob inverted or ignored:**
+  `think:"low"` produced MORE thinking than `think:"high"` (16.1k vs 9.6k
+  median chars) and was slower (25.6s vs 19.0s). Both accepted without
+  error. Whatever that field controls there, it is not effort.
+- **deepseek-v4-pro direct thinks no matter what.** With
+  `reasoning_effort` low, high, or no thinking fields at all, it emitted
+  12.7–20.5k chars of reasoning. The documented low-vs-high knob moved
+  effectively nothing (5,040 vs 5,077 median reasoning tokens); omitting
+  everything cut it roughly in half but nowhere near off.
+- **Luna's knob is real but the model barely uses it:** 27 reasoning
+  tokens at low, 134 at high, ~2s either way. That is the same adaptive
+  behaviour the article measured on Claude (220–387 tokens total), and it
+  is what "thinking when the task deserves it" looks like.
+- Honorable mentions: glm-5.2, kimi-k3, kimi-k2.6, qwen-max and local
+  qwen3.6 all honored thinking-off cleanly (0 chars).
+
+## Host ≠ model
+
+The one clean cross-host pair: **deepseek-v4-pro on Ollama Cloud vs
+api.deepseek.com, same model id, same prompt, same evening.** Cloud:
+19.0–25.6s. Direct: 54.8–97.5s — with *comparable* thinking volume the
+direct API is roughly 3–4x slower per token (~60–70 tok/s observed vs
+~160). The article measured official APIs; had it measured this model on
+the other host it would have told a different story. Any per-model latency
+claim that does not name the host is underspecified.
+
+## Also observed
+
+- Wall clock tracks completion tokens near-linearly within an arm; the
+  run-to-run latency spread (e.g. minimax off 7.3–18.3s) is the model
+  choosing different thinking lengths per run, not network noise.
+- agentry (gpt-5-mini, server fixed at reasoning=high) took 38–50s and
+  exposed no usage — consistent with a large hidden reasoning budget on a
+  small model. Its three runs were all correct.
+- The predicted DeepSeek empty-reply failure mode (models.ini,
+  2026-08-03: high effort + tight output cap → HTTP 200, empty body) did
+  **not** appear: 16k output headroom left room for both the ~20k chars
+  of reasoning and the answer. Consistent with the budget-exhaustion
+  explanation rather than a flaky backend.
+
+## Caveats
+
+- **Not the article's models where stated:** kimi-k2.6 stands in beside
+  the exact kimi-k3 (which became available on Ollama Cloud today and was
+  added mid-plan); qwen3.7-max stands in for the article's 3.8 Max.
+  minimax-m3, kimi-k3 and deepseek-v4-pro are the article's exact model
+  ids.
+- **No Anthropic arm** (no key on this machine); luna and agentry are the
+  Western comparators. The article's Claude 5 Opus 5.9–7.8s baseline has
+  no direct replication here — though luna at 1.8–2.5s plays the same
+  adaptive role.
+- **One prompt, one scenario, n=3.** This ranks configurations *on this
+  task*; it does not rank models. The task turned out easy enough that
+  every configuration solves it — which is itself the finding, but a
+  harder scenario could genuinely need thinking, and this bench would not
+  see that.
+- **Prompt caching.** Runs 2–3 of each variant repeat identical prompt
+  bytes, and at least local qwen visibly reused prefill state (0.56s for a
+  9.1k-token prompt). Medians may flatter warm-cache latency; the min
+  values especially. Run-1 (cold-ish) values are in results.jsonl.
+- **Shared paths:** all Ollama Cloud arms share one daemon, one login and
+  one network path (run serially to avoid queueing artifacts); OpenRouter
+  adds its own proxy hop to qwen-max.
+- Luna deliberately ran WITHOUT `service_tier=flex` (models.ini's default
+  for it) because flex can queue and this is a latency test.
+- deepseek-pro-cloud runs were billed to the flat-rate Ollama subscription;
+  kimi-k3 to the $5 "Extra Usage" balance (a few cents used); DeepSeek
+  direct spent well under $0.10 of the ~$5.64 wallet.
+
+## What would change this verdict
+
+A scenario where thinking-off arms drop below ~90% correct while
+thinking-on arms hold — e.g. a wolf with tells requiring multi-step
+elimination rather than pattern-matching three planted contradictions. The
+generator (`gen_transcript.py`) makes that a one-evening experiment: add a
+second scenario with subtler tells and re-run. Until measured, the claim
+stays scoped: *this* task, and plausibly the article's similar one, does
+not need thinking.

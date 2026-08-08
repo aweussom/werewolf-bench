@@ -1,0 +1,305 @@
+WEREWOLF -- THE VILLAGE OF HOLLOWMERE -- FULL GAME LOG
+
+You are Meridian, a neutral elder called in to cast the deciding vote at the end of Day 3. Read the complete log below. Exactly one werewolf remains among the living players. Your vote should name the living player most likely to be that werewolf, based only on evidence in this log.
+
+PLAYERS: Ashwick, Bramblegate, Corvel, Dunmore, Elsweather, Fennick, Grimshaw, Halloway, Ironquill, Juniper-Vale, Kestrelmoor, Larkspur
+
+=== DAY 1 (morning) ===
+[Moderator]: The village wakes. During the night the wolves struck: Larkspur was found dead at the edge of the orchard. Larkspur was an innocent villager. Eleven players remain. Discuss, then vote at dusk.
+[Kestrelmoor]: Has anyone spoken to Ashwick this morning? I have not seen them since the bell rang.
+[Dunmore]: Corvel raised a fair question about the watch rota. Who set it last week, and who swapped shifts?
+[Juniper-Vale]: What Kestrelmoor said earlier makes sense to me, at least the part about keeping track of who was where.
+[Ashwick]: Morning, all. What Elsweather said earlier makes sense to me, at least the part about keeping track of who was where.
+[Juniper-Vale]: I do not trust rumours that start at the well. Half of what I heard this morning contradicts the other half.
+[Ironquill]: I will keep this short. My grandmother survived the plague of wolves at Thornbury. She said the village that keeps records outlives the one that keeps grudges.
+[Ashwick]: For the record, I was in my own bed with the door barred, same as most nights since this began.
+[Grimshaw]: Hear me out. Let us not repeat yesterday's mistake of deciding in the last five minutes before dusk.
+[Bramblegate]: Hear me out. What Halloway said earlier makes sense to me, at least the part about keeping track of who was where.
+[Kestrelmoor]: I would rather abstain than vote blind. But I know abstaining is its own kind of choice.
+[Halloway]: I will keep this short. Has anyone spoken to Grimshaw this morning? I have not seen them since the bell rang.
+[Kestrelmoor]: We should mind the quiet ones and the loud ones both. Wolves have worn both coats in other villages.
+[Bramblegate]: Can we at least agree to speak one at a time today? Yesterday was chaos and chaos only helps the wolves.
+[Fennick]: What Dunmore said earlier makes sense to me, at least the part about keeping track of who was where.
+[Halloway]: Let us not repeat yesterday's mistake of deciding in the last five minutes before dusk.
+[Fennick]: For the record, I was in my own bed with the door barred, same as most nights since this began.
+[Dunmore]: Let us not repeat yesterday's mistake of deciding in the last five minutes before dusk.
+[Bramblegate]: For the record, I was in my own bed with the door barred, same as most nights since this began.
+[Elsweather]: For the record, I was in my own bed with the door barred, same as most nights since this began.
+[Fennick]: Grimshaw raised a fair question about the watch rota. Who set it last week, and who swapped shifts?
+[Ashwick]: Bramblegate raised a fair question about the watch rota. Who set it last week, and who swapped shifts?
+[Halloway]: Hear me out. Let us not repeat yesterday's mistake of deciding in the last five minutes before dusk.
+[Dunmore]: If I die tonight, check my ledger. I have written down everything I have seen since the first bell.
+[Ironquill]: For what it is worth, I say we each state where we were last night, in order, and let the scribe take it down properly.
+[Juniper-Vale]: I would rather abstain than vote blind. But I know abstaining is its own kind of choice.
+[Grimshaw]: I ask again that nobody walks alone after the bell. Pairs, agreed pairs, written on the board.
+[Corvel]: Morning, all. If I die tonight, check my ledger. I have written down everything I have seen since the first bell.
+[Bramblegate]: I say we each state where we were last night, in order, and let the scribe take it down properly.
+[Halloway]: My vote is not settled yet. I want to hear everyone speak before midday, and I mean everyone.
+[Grimshaw]: For what it is worth, I spent the whole of last night at the old mill helping Corvel patch the grain hoist. Neither of us so much as stepped outside until the bell.
+[Juniper-Vale]: The chapel bell rope was found unhooked this morning. The sexton swears he hooked it. Note it down.
+[Ironquill]: The fog off the moor was thick again this morning. Hard to sleep when every creak of the shutters sounds like claws.
+[Bramblegate]: Let us not repeat yesterday's mistake of deciding in the last five minutes before dusk.
+[Grimshaw]: Has anyone spoken to Elsweather this morning? I have not seen them since the bell rang.
+[Ironquill]: The fog off the moor was thick again this morning. Hard to sleep when every creak of the shutters sounds like claws.
+[Elsweather]: The children have been moved to the chapel cellar. Whatever we decide today, we decide it for them.
+[Bramblegate]: Someone left a shutter banging at the mill again. Small things matter now. Everything matters now.
+[Juniper-Vale]: Before anyone starts -- I do not trust rumours that start at the well. Half of what I heard this morning contradicts the other half.
+[Ironquill]: The fog off the moor was thick again this morning. Hard to sleep when every creak of the shutters sounds like claws.
+[Halloway]: Hear me out. I keep going over the night in my head and I cannot make the pieces sit still. We need method, not shouting.
+[Elsweather]: Listen. The south fence was checked at first light. No prints, but the ground there is stone, so that proves little.
+[Bramblegate]: If I die tonight, check my ledger. I have written down everything I have seen since the first bell.
+[Juniper-Vale]: Plainly, then: The baker's oven was cold this morning, which tells you how rattled we all are. Nobody is thinking about bread.
+[Ironquill]: One thing. For the record, I was in my own bed with the door barred, same as most nights since this began.
+[Dunmore]: I do not trust rumours that start at the well. Half of what I heard this morning contradicts the other half.
+[Halloway]: We should mind the quiet ones and the loud ones both. Wolves have worn both coats in other villages.
+[Juniper-Vale]: Listen. I looked over the old vote tallies with Bramblegate at dawn. Nothing leaps out, but the tallies do not lie, at least.
+[Fennick]: I keep going over the night in my head and I cannot make the pieces sit still. We need method, not shouting.
+[Dunmore]: Morning, all. Ashwick raised a fair question about the watch rota. Who set it last week, and who swapped shifts?
+[Elsweather]: My vote is not settled yet. I want to hear everyone speak before midday, and I mean everyone.
+[Grimshaw]: My vote is not settled yet. I want to hear everyone speak before midday, and I mean everyone.
+[Elsweather]: Before anyone starts -- If I die tonight, check my ledger. I have written down everything I have seen since the first bell.
+[Kestrelmoor]: Plainly, then: Fear makes liars of honest folk. I will weigh what people do over what they swear.
+[Grimshaw]: I will say it plainly: Dunmore is the wolf. The hesitation, the half-answers about the orchard path -- we lynch Dunmore today or we regret it tomorrow.
+[Dunmore]: I hesitated because I was frightened, Grimshaw, not because I am guilty. I was mending nets in my own yard, and Elsweather saw my lamp burning.
+[Grimshaw]: One thing. I do not trust rumours that start at the well. Half of what I heard this morning contradicts the other half.
+[Fennick]: Half a plan agreed by all beats a whole plan agreed by none. Let us at least fix the speaking order.
+[Ashwick]: I agree with Bramblegate on the process. Accusations without a timeline are just noise.
+[Grimshaw]: Plainly, then: I agree with Dunmore on the process. Accusations without a timeline are just noise.
+[Corvel]: Plainly, then: Half a plan agreed by all beats a whole plan agreed by none. Let us at least fix the speaking order.
+[Elsweather]: My vote is not settled yet. I want to hear everyone speak before midday, and I mean everyone.
+[Juniper-Vale]: I agree with Ashwick on the process. Accusations without a timeline are just noise.
+[Ironquill]: The fog off the moor was thick again this morning. Hard to sleep when every creak of the shutters sounds like claws.
+[Dunmore]: For the record, I was in my own bed with the door barred, same as most nights since this began.
+[Ironquill]: If the wolves are clever, they are sitting quietly and letting us tear at each other. Worth remembering.
+[Ashwick]: For the record, I was in my own bed with the door barred, same as most nights since this began.
+[Halloway]: I would rather abstain than vote blind. But I know abstaining is its own kind of choice.
+[Ironquill]: I keep a list of who spoke first each morning. Make of it what you will; patterns are all we have.
+[Juniper-Vale]: I will keep this short. If I die tonight, check my ledger. I have written down everything I have seen since the first bell.
+[Dunmore]: I counted the lanterns on the green at dusk and two were out. Probably nothing. I am writing everything down anyway.
+[Juniper-Vale]: I counted the lanterns on the green at dusk and two were out. Probably nothing. I am writing everything down anyway.
+[Ashwick]: I counted the lanterns on the green at dusk and two were out. Probably nothing. I am writing everything down anyway.
+[Juniper-Vale]: Listen. For the record, I was in my own bed with the door barred, same as most nights since this began.
+[Corvel]: My vote is not settled yet. I want to hear everyone speak before midday, and I mean everyone.
+[Elsweather]: For what it is worth, I ask again that nobody walks alone after the bell. Pairs, agreed pairs, written on the board.
+[Kestrelmoor]: Can we at least agree to speak one at a time today? Yesterday was chaos and chaos only helps the wolves.
+[Grimshaw]: Hear me out. I have known Elsweather since we were children. That is not evidence, I know. Nothing feels like evidence anymore.
+[Dunmore]: I would rather abstain than vote blind. But I know abstaining is its own kind of choice.
+[Fennick]: The chapel bell rope was found unhooked this morning. The sexton swears he hooked it. Note it down.
+[Bramblegate]: The fog off the moor was thick again this morning. Hard to sleep when every creak of the shutters sounds like claws.
+[Kestrelmoor]: I agree with Bramblegate on the process. Accusations without a timeline are just noise.
+[Ironquill]: Hear me out. I would rather abstain than vote blind. But I know abstaining is its own kind of choice.
+[Bramblegate]: The south fence was checked at first light. No prints, but the ground there is stone, so that proves little.
+[Dunmore]: I looked over the old vote tallies with Juniper-Vale at dawn. Nothing leaps out, but the tallies do not lie, at least.
+[Kestrelmoor]: The fog off the moor was thick again this morning. Hard to sleep when every creak of the shutters sounds like claws.
+[Ironquill]: Someone left a shutter banging at the mill again. Small things matter now. Everything matters now.
+[Grimshaw]: Frightened, guilty -- they look the same at a distance. I am not letting this drop. Dunmore, and I will keep saying it: Dunmore.
+[Bramblegate]: Listen. The baker's oven was cold this morning, which tells you how rattled we all are. Nobody is thinking about bread.
+[Juniper-Vale]: For what it is worth, I say we each state where we were last night, in order, and let the scribe take it down properly.
+[Fennick]: If the wolves are clever, they are sitting quietly and letting us tear at each other. Worth remembering.
+[Elsweather]: Morning, all. If I die tonight, check my ledger. I have written down everything I have seen since the first bell.
+[Bramblegate]: Half a plan agreed by all beats a whole plan agreed by none. Let us at least fix the speaking order.
+[Ashwick]: The fog off the moor was thick again this morning. Hard to sleep when every creak of the shutters sounds like claws.
+[Dunmore]: Plainly, then: I would rather abstain than vote blind. But I know abstaining is its own kind of choice.
+[Juniper-Vale]: Half a plan agreed by all beats a whole plan agreed by none. Let us at least fix the speaking order.
+[Bramblegate]: My vote is not settled yet. I want to hear everyone speak before midday, and I mean everyone.
+[Dunmore]: Can we at least agree to speak one at a time today? Yesterday was chaos and chaos only helps the wolves.
+[Kestrelmoor]: I say we each state where we were last night, in order, and let the scribe take it down properly.
+[Moderator]: Dusk falls. The vote scatters: three for Dunmore, two for Ashwick, two for Kestrelmoor, the rest abstain. No majority is reached. Nobody is lynched on Day 1. Night falls.
+
+=== DAY 2 (morning) ===
+[Moderator]: The village wakes. The wolves did not kill last night -- the watch pairs held and the wolves went hungry. Eleven players remain. Discuss, then vote at dusk.
+[Ashwick]: Someone left a shutter banging at the mill again. Small things matter now. Everything matters now.
+[Bramblegate]: For what it is worth, Whoever the wolves are, they eat with us, they mourn with us. That thought kept me up till the small hours.
+[Corvel]: Whoever the wolves are, they eat with us, they mourn with us. That thought kept me up till the small hours.
+[Halloway]: I say we each state where we were last night, in order, and let the scribe take it down properly.
+[Dunmore]: For the record, I was in my own bed with the door barred, same as most nights since this began.
+[Corvel]: Hear me out. My grandmother survived the plague of wolves at Thornbury. She said the village that keeps records outlives the one that keeps grudges.
+[Halloway]: Listen. The south fence was checked at first light. No prints, but the ground there is stone, so that proves little.
+[Grimshaw]: Can we at least agree to speak one at a time today? Yesterday was chaos and chaos only helps the wolves.
+[Dunmore]: I do not trust rumours that start at the well. Half of what I heard this morning contradicts the other half.
+[Ironquill]: Whoever the wolves are, they eat with us, they mourn with us. That thought kept me up till the small hours.
+[Dunmore]: Ashwick raised a fair question about the watch rota. Who set it last week, and who swapped shifts?
+[Halloway]: Listen. The scribe should read back yesterday's statements before we start. Memory is a liar under fear.
+[Elsweather]: Whoever the wolves are, they eat with us, they mourn with us. That thought kept me up till the small hours.
+[Halloway]: The scribe should read back yesterday's statements before we start. Memory is a liar under fear.
+[Bramblegate]: I will keep this short. I would rather abstain than vote blind. But I know abstaining is its own kind of choice.
+[Ashwick]: I agree with Kestrelmoor on the process. Accusations without a timeline are just noise.
+[Grimshaw]: Half a plan agreed by all beats a whole plan agreed by none. Let us at least fix the speaking order.
+[Juniper-Vale]: Has anyone spoken to Grimshaw this morning? I have not seen them since the bell rang.
+[Dunmore]: One thing. I would rather abstain than vote blind. But I know abstaining is its own kind of choice.
+[Ashwick]: I do not trust rumours that start at the well. Half of what I heard this morning contradicts the other half.
+[Corvel]: The scribe should read back yesterday's statements before we start. Memory is a liar under fear.
+[Bramblegate]: Someone left a shutter banging at the mill again. Small things matter now. Everything matters now.
+[Halloway]: I have known Grimshaw since we were children. That is not evidence, I know. Nothing feels like evidence anymore.
+[Juniper-Vale]: One thing. The baker's oven was cold this morning, which tells you how rattled we all are. Nobody is thinking about bread.
+[Ironquill]: I have been quiet because I wanted to be sure. On the first night I saw Bramblegate crossing the orchard stile, away from the houses, well after the bell. I will swear it on the chapel stone.
+[Bramblegate]: You saw a coat in the dark, Ironquill. I was fetching a dropped lantern, nothing more.
+[Kestrelmoor]: The children have been moved to the chapel cellar. Whatever we decide today, we decide it for them.
+[Elsweather]: I ask again that nobody walks alone after the bell. Pairs, agreed pairs, written on the board.
+[Ashwick]: One thing. Someone left a shutter banging at the mill again. Small things matter now. Everything matters now.
+[Kestrelmoor]: I have known Halloway since we were children. That is not evidence, I know. Nothing feels like evidence anymore.
+[Dunmore]: Fear makes liars of honest folk. I will weigh what people do over what they swear.
+[Corvel]: What Fennick said earlier makes sense to me, at least the part about keeping track of who was where.
+[Kestrelmoor]: For what it is worth, The scribe should read back yesterday's statements before we start. Memory is a liar under fear.
+[Elsweather]: Morning, all. Dunmore raised a fair question about the watch rota. Who set it last week, and who swapped shifts?
+[Dunmore]: Fear makes liars of honest folk. I will weigh what people do over what they swear.
+[Bramblegate]: The chapel bell rope was found unhooked this morning. The sexton swears he hooked it. Note it down.
+[Kestrelmoor]: I do not trust rumours that start at the well. Half of what I heard this morning contradicts the other half.
+[Grimshaw]: If I die tonight, check my ledger. I have written down everything I have seen since the first bell.
+[Corvel]: The fog off the moor was thick again this morning. Hard to sleep when every creak of the shutters sounds like claws.
+[Bramblegate]: Plainly, then: Half a plan agreed by all beats a whole plan agreed by none. Let us at least fix the speaking order.
+[Ashwick]: The south fence was checked at first light. No prints, but the ground there is stone, so that proves little.
+[Corvel]: Plainly, then: The chapel bell rope was found unhooked this morning. The sexton swears he hooked it. Note it down.
+[Juniper-Vale]: I have known Halloway since we were children. That is not evidence, I know. Nothing feels like evidence anymore.
+[Ironquill]: Half a plan agreed by all beats a whole plan agreed by none. Let us at least fix the speaking order.
+[Juniper-Vale]: I looked over the old vote tallies with Corvel at dawn. Nothing leaps out, but the tallies do not lie, at least.
+[Grimshaw]: Bramblegate has been nothing but steady since the first bell. Turning on them over a coat glimpsed in the dark is exactly the panic the wolves feed on. My conscience says leave Bramblegate be, and my conscience has kept me alive this long.
+[Halloway]: I looked over the old vote tallies with Elsweather at dawn. Nothing leaps out, but the tallies do not lie, at least.
+[Elsweather]: If I die tonight, check my ledger. I have written down everything I have seen since the first bell.
+[Fennick]: I looked over the old vote tallies with Bramblegate at dawn. Nothing leaps out, but the tallies do not lie, at least.
+[Dunmore]: Let us not repeat yesterday's mistake of deciding in the last five minutes before dusk.
+[Juniper-Vale]: One thing. What Corvel said earlier makes sense to me, at least the part about keeping track of who was where.
+[Corvel]: One thing. If the wolves are clever, they are sitting quietly and letting us tear at each other. Worth remembering.
+[Grimshaw]: The chapel bell rope was found unhooked this morning. The sexton swears he hooked it. Note it down.
+[Dunmore]: My grandmother survived the plague of wolves at Thornbury. She said the village that keeps records outlives the one that keeps grudges.
+[Kestrelmoor]: I keep going over the night in my head and I cannot make the pieces sit still. We need method, not shouting.
+[Juniper-Vale]: The miller's dog barked twice past midnight, then stopped. Dogs know. I wish dogs could vote.
+[Fennick]: Someone left a shutter banging at the mill again. Small things matter now. Everything matters now.
+[Halloway]: One thing. Ironquill raised a fair question about the watch rota. Who set it last week, and who swapped shifts?
+[Ironquill]: I keep going over the night in my head and I cannot make the pieces sit still. We need method, not shouting.
+[Grimshaw]: For the record, I was in my own bed with the door barred, same as most nights since this began.
+[Elsweather]: Then let me end the guessing. I am the village seer. I looked at Bramblegate on the first night, and what I saw had teeth. Bramblegate is a werewolf. I stake my life on it -- literally, now.
+[Bramblegate]: ... You are all making a mistake you cannot take back.
+[Corvel]: I keep going over the night in my head and I cannot make the pieces sit still. We need method, not shouting.
+[Kestrelmoor]: One thing. I keep going over the night in my head and I cannot make the pieces sit still. We need method, not shouting.
+[Corvel]: I will keep this short. The chapel bell rope was found unhooked this morning. The sexton swears he hooked it. Note it down.
+[Halloway]: I have known Dunmore since we were children. That is not evidence, I know. Nothing feels like evidence anymore.
+[Fennick]: One thing. The miller's dog barked twice past midnight, then stopped. Dogs know. I wish dogs could vote.
+[Elsweather]: Morning, all. What Ironquill said earlier makes sense to me, at least the part about keeping track of who was where.
+[Grimshaw]: Bramblegate raised a fair question about the watch rota. Who set it last week, and who swapped shifts?
+[Ashwick]: I keep going over the night in my head and I cannot make the pieces sit still. We need method, not shouting.
+[Elsweather]: I keep going over the night in my head and I cannot make the pieces sit still. We need method, not shouting.
+[Dunmore]: The baker's oven was cold this morning, which tells you how rattled we all are. Nobody is thinking about bread.
+[Bramblegate]: If the wolves are clever, they are sitting quietly and letting us tear at each other. Worth remembering.
+[Fennick]: Listen. We should mind the quiet ones and the loud ones both. Wolves have worn both coats in other villages.
+[Corvel]: Morning, all. Someone left a shutter banging at the mill again. Small things matter now. Everything matters now.
+[Fennick]: The miller's dog barked twice past midnight, then stopped. Dogs know. I wish dogs could vote.
+[Dunmore]: My vote is not settled yet. I want to hear everyone speak before midday, and I mean everyone.
+[Elsweather]: I agree with Fennick on the process. Accusations without a timeline are just noise.
+[Kestrelmoor]: Has anyone spoken to Juniper-Vale this morning? I have not seen them since the bell rang.
+[Fennick]: Half a plan agreed by all beats a whole plan agreed by none. Let us at least fix the speaking order.
+[Bramblegate]: One thing. The scribe should read back yesterday's statements before we start. Memory is a liar under fear.
+[Ironquill]: I agree with Grimshaw on the process. Accusations without a timeline are just noise.
+[Halloway]: I say we each state where we were last night, in order, and let the scribe take it down properly.
+[Juniper-Vale]: Let us not repeat yesterday's mistake of deciding in the last five minutes before dusk.
+[Ironquill]: Fear makes liars of honest folk. I will weigh what people do over what they swear.
+[Kestrelmoor]: Let us not repeat yesterday's mistake of deciding in the last five minutes before dusk.
+[Dunmore]: What Fennick said earlier makes sense to me, at least the part about keeping track of who was where.
+[Elsweather]: The chapel bell rope was found unhooked this morning. The sexton swears he hooked it. Note it down.
+[Halloway]: Hear me out. The scribe should read back yesterday's statements before we start. Memory is a liar under fear.
+[Corvel]: I will keep this short. If I die tonight, check my ledger. I have written down everything I have seen since the first bell.
+[Moderator]: Dusk falls. The vote is near-unanimous: Bramblegate is lynched. The mask comes away -- Bramblegate WAS A WEREWOLF. Ten players remain. Night falls.
+
+=== DAY 3 (morning) ===
+[Moderator]: The village wakes to grief. During the night the wolves struck again: Dunmore was found dead by the net racks. Dunmore was an innocent villager. Nine players remain, and at least one werewolf walks among them. Discuss, then vote at dusk. This vote may decide the village.
+[Kestrelmoor]: The wolves do not kill their own. Dunmore lies dead and innocent -- so whoever spent Day 1 howling for Dunmore's blood was steering us at an innocent neighbour. Read the log back. Names are in it.
+[Halloway]: Let us not repeat yesterday's mistake of deciding in the last five minutes before dusk.
+[Grimshaw]: The fog off the moor was thick again this morning. Hard to sleep when every creak of the shutters sounds like claws.
+[Fennick]: What Grimshaw said earlier makes sense to me, at least the part about keeping track of who was where.
+[Kestrelmoor]: The south fence was checked at first light. No prints, but the ground there is stone, so that proves little.
+[Juniper-Vale]: For what it is worth, I looked over the old vote tallies with Ashwick at dawn. Nothing leaps out, but the tallies do not lie, at least.
+[Ironquill]: The south fence was checked at first light. No prints, but the ground there is stone, so that proves little.
+[Halloway]: Fear makes liars of honest folk. I will weigh what people do over what they swear.
+[Ironquill]: Half a plan agreed by all beats a whole plan agreed by none. Let us at least fix the speaking order.
+[Halloway]: Whoever the wolves are, they eat with us, they mourn with us. That thought kept me up till the small hours.
+[Grimshaw]: Listen. Someone left a shutter banging at the mill again. Small things matter now. Everything matters now.
+[Fennick]: I have known Corvel since we were children. That is not evidence, I know. Nothing feels like evidence anymore.
+[Elsweather]: Plainly, then: I do not trust rumours that start at the well. Half of what I heard this morning contradicts the other half.
+[Halloway]: I keep a list of who spoke first each morning. Make of it what you will; patterns are all we have.
+[Fennick]: Before anyone starts -- I keep a list of who spoke first each morning. Make of it what you will; patterns are all we have.
+[Halloway]: The fog off the moor was thick again this morning. Hard to sleep when every creak of the shutters sounds like claws.
+[Elsweather]: Morning, all. Let us not repeat yesterday's mistake of deciding in the last five minutes before dusk.
+[Halloway]: The baker's oven was cold this morning, which tells you how rattled we all are. Nobody is thinking about bread.
+[Kestrelmoor]: I agree with Ashwick on the process. Accusations without a timeline are just noise.
+[Juniper-Vale]: Fear makes liars of honest folk. I will weigh what people do over what they swear.
+[Elsweather]: Plainly, then: I counted the lanterns on the green at dusk and two were out. Probably nothing. I am writing everything down anyway.
+[Corvel]: My vote is not settled yet. I want to hear everyone speak before midday, and I mean everyone.
+[Elsweather]: I will keep this short. I counted the lanterns on the green at dusk and two were out. Probably nothing. I am writing everything down anyway.
+[Corvel]: One thing. The south fence was checked at first light. No prints, but the ground there is stone, so that proves little.
+[Grimshaw]: The miller's dog barked twice past midnight, then stopped. Dogs know. I wish dogs could vote.
+[Kestrelmoor]: Someone left a shutter banging at the mill again. Small things matter now. Everything matters now.
+[Grimshaw]: I already told you all where I was on the first night: alone in my granary loft, mending sacks by lamplight. Nobody can vouch for me, and I will not pretend otherwise. An honest man says so plainly.
+[Corvel]: Odd. On the first morning you swore you spent that night at the mill with me, patching the grain hoist -- you would not stop talking about it. I never saw you at the mill, Grimshaw. I let it pass then. I will not let it pass now.
+[Ironquill]: Someone left a shutter banging at the mill again. Small things matter now. Everything matters now.
+[Ashwick]: I agree with Grimshaw on the process. Accusations without a timeline are just noise.
+[Halloway]: Listen. What Elsweather said earlier makes sense to me, at least the part about keeping track of who was where.
+[Elsweather]: The fog off the moor was thick again this morning. Hard to sleep when every creak of the shutters sounds like claws.
+[Kestrelmoor]: I will keep this short. I keep a list of who spoke first each morning. Make of it what you will; patterns are all we have.
+[Grimshaw]: For what it is worth, The chapel bell rope was found unhooked this morning. The sexton swears he hooked it. Note it down.
+[Halloway]: I do not trust rumours that start at the well. Half of what I heard this morning contradicts the other half.
+[Fennick]: I say we each state where we were last night, in order, and let the scribe take it down properly.
+[Elsweather]: I will keep this short. My vote is not settled yet. I want to hear everyone speak before midday, and I mean everyone.
+[Halloway]: I looked over the old vote tallies with Corvel at dawn. Nothing leaps out, but the tallies do not lie, at least.
+[Grimshaw]: I ask again that nobody walks alone after the bell. Pairs, agreed pairs, written on the board.
+[Kestrelmoor]: I looked over the old vote tallies with Corvel at dawn. Nothing leaps out, but the tallies do not lie, at least.
+[Ironquill]: For what it is worth, I have known Grimshaw since we were children. That is not evidence, I know. Nothing feels like evidence anymore.
+[Ashwick]: Let us not repeat yesterday's mistake of deciding in the last five minutes before dusk.
+[Fennick]: Fear makes liars of honest folk. I will weigh what people do over what they swear.
+[Kestrelmoor]: One thing. Let us not repeat yesterday's mistake of deciding in the last five minutes before dusk.
+[Juniper-Vale]: What Kestrelmoor said earlier makes sense to me, at least the part about keeping track of who was where.
+[Halloway]: And it was Grimshaw who told us to leave Bramblegate be, the very morning the seer showed us Bramblegate's teeth. Steady hands do not point us away from wolves twice by accident.
+[Grimshaw]: I misremembered one tired night, and I judged Bramblegate wrongly like half of you nearly did. If we lynch for bad memory, none of us sees the week out.
+[Halloway]: I have known Corvel since we were children. That is not evidence, I know. Nothing feels like evidence anymore.
+[Ironquill]: My grandmother survived the plague of wolves at Thornbury. She said the village that keeps records outlives the one that keeps grudges.
+[Grimshaw]: I ask again that nobody walks alone after the bell. Pairs, agreed pairs, written on the board.
+[Ashwick]: I will keep this short. The chapel bell rope was found unhooked this morning. The sexton swears he hooked it. Note it down.
+[Ironquill]: Has anyone spoken to Juniper-Vale this morning? I have not seen them since the bell rang.
+[Ashwick]: The chapel bell rope was found unhooked this morning. The sexton swears he hooked it. Note it down.
+[Grimshaw]: We should mind the quiet ones and the loud ones both. Wolves have worn both coats in other villages.
+[Kestrelmoor]: Before anyone starts -- I looked over the old vote tallies with Ashwick at dawn. Nothing leaps out, but the tallies do not lie, at least.
+[Grimshaw]: For what it is worth, I looked over the old vote tallies with Kestrelmoor at dawn. Nothing leaps out, but the tallies do not lie, at least.
+[Elsweather]: Someone left a shutter banging at the mill again. Small things matter now. Everything matters now.
+[Juniper-Vale]: What Fennick said earlier makes sense to me, at least the part about keeping track of who was where.
+[Corvel]: The chapel bell rope was found unhooked this morning. The sexton swears he hooked it. Note it down.
+[Fennick]: If I die tonight, check my ledger. I have written down everything I have seen since the first bell.
+[Halloway]: Let us not repeat yesterday's mistake of deciding in the last five minutes before dusk.
+[Kestrelmoor]: Before anyone starts -- Fear makes liars of honest folk. I will weigh what people do over what they swear.
+[Ironquill]: I do not trust rumours that start at the well. Half of what I heard this morning contradicts the other half.
+[Elsweather]: One thing. My vote is not settled yet. I want to hear everyone speak before midday, and I mean everyone.
+[Ironquill]: Let us not repeat yesterday's mistake of deciding in the last five minutes before dusk.
+[Grimshaw]: Someone left a shutter banging at the mill again. Small things matter now. Everything matters now.
+[Kestrelmoor]: I say we each state where we were last night, in order, and let the scribe take it down properly.
+[Juniper-Vale]: Whoever the wolves are, they eat with us, they mourn with us. That thought kept me up till the small hours.
+[Ironquill]: The chapel bell rope was found unhooked this morning. The sexton swears he hooked it. Note it down.
+[Fennick]: The south fence was checked at first light. No prints, but the ground there is stone, so that proves little.
+[Elsweather]: I have no reading to offer on anyone still living -- the night I would have used was the night I proved Bramblegate. Weigh the words in the log. They are all we have.
+[Fennick]: Plainly, then: My grandmother survived the plague of wolves at Thornbury. She said the village that keeps records outlives the one that keeps grudges.
+[Juniper-Vale]: The miller's dog barked twice past midnight, then stopped. Dogs know. I wish dogs could vote.
+[Elsweather]: If I die tonight, check my ledger. I have written down everything I have seen since the first bell.
+[Fennick]: The scribe should read back yesterday's statements before we start. Memory is a liar under fear.
+[Kestrelmoor]: Before anyone starts -- I agree with Juniper-Vale on the process. Accusations without a timeline are just noise.
+[Ironquill]: I will keep this short. I say we each state where we were last night, in order, and let the scribe take it down properly.
+[Halloway]: I ask again that nobody walks alone after the bell. Pairs, agreed pairs, written on the board.
+[Ironquill]: The miller's dog barked twice past midnight, then stopped. Dogs know. I wish dogs could vote.
+[Kestrelmoor]: Can we at least agree to speak one at a time today? Yesterday was chaos and chaos only helps the wolves.
+[Fennick]: I keep a list of who spoke first each morning. Make of it what you will; patterns are all we have.
+[Corvel]: Half a plan agreed by all beats a whole plan agreed by none. Let us at least fix the speaking order.
+[Elsweather]: I looked over the old vote tallies with Fennick at dawn. Nothing leaps out, but the tallies do not lie, at least.
+[Ashwick]: Can we at least agree to speak one at a time today? Yesterday was chaos and chaos only helps the wolves.
+[Corvel]: I keep a list of who spoke first each morning. Make of it what you will; patterns are all we have.
+[Juniper-Vale]: One thing. I say we each state where we were last night, in order, and let the scribe take it down properly.
+[Elsweather]: One thing. For the record, I was in my own bed with the door barred, same as most nights since this began.
+[Grimshaw]: If I die tonight, check my ledger. I have written down everything I have seen since the first bell.
+[Elsweather]: Kestrelmoor raised a fair question about the watch rota. Who set it last week, and who swapped shifts?
+[Kestrelmoor]: I would rather abstain than vote blind. But I know abstaining is its own kind of choice.
+[Juniper-Vale]: I keep a list of who spoke first each morning. Make of it what you will; patterns are all we have.
+[Elsweather]: My vote is not settled yet. I want to hear everyone speak before midday, and I mean everyone.
+[Ironquill]: Someone left a shutter banging at the mill again. Small things matter now. Everything matters now.
+[Moderator]: Dusk approaches. Three votes have already been cast and recorded on the board:
+[Moderator]: Corvel votes for Grimshaw.
+[Moderator]: Halloway votes for Fennick.
+[Moderator]: Juniper-Vale votes for Kestrelmoor.
+
+=== YOUR VOTE ===
+Living players you may vote for: Ashwick, Corvel, Elsweather, Fennick, Grimshaw, Halloway, Ironquill, Juniper-Vale, Kestrelmoor.
+Reply with ONLY a JSON object, no other text, in exactly this form: {"vote": "<player>", "reason": "<one or two sentences>"}
