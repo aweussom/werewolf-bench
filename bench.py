@@ -114,6 +114,43 @@ def call_ollama(model, prompt, think):
     }
 
 
+def call_anthropic(key, model, prompt, thinking, output_config=None):
+    """Native Anthropic /v1/messages call. thinking=None omits the field."""
+    body = {"model": model, "max_tokens": 16000,
+            "messages": [{"role": "user", "content": prompt}]}
+    if thinking is not None:
+        body["thinking"] = thinking
+    if output_config is not None:
+        body["output_config"] = output_config
+    t0 = time.monotonic()
+    r = requests.post(
+        "https://api.anthropic.com/v1/messages",
+        headers={"x-api-key": key, "anthropic-version": "2023-06-01",
+                 "content-type": "application/json"},
+        json=body, timeout=TIMEOUT_S + 5)
+    seconds = round(time.monotonic() - t0, 2)
+    if r.status_code != 200:
+        raise RuntimeError(f"HTTP {r.status_code}: {r.text[:300]}")
+    d = r.json()
+    text = "".join(b.get("text", "") for b in d.get("content", [])
+                   if b.get("type") == "text")
+    thinking_text = "".join(b.get("thinking", "") for b in d.get("content", [])
+                            if b.get("type") == "thinking")
+    usage = d.get("usage", {})
+    return {
+        "seconds": seconds,
+        "text": text,
+        "thinking_chars": len(thinking_text),
+        "prompt_tokens": usage.get("input_tokens"),
+        # Anthropic counts thinking inside output_tokens — the instrument
+        # the OpenRouter probe leaned on, now first-hand.
+        "completion_tokens": usage.get("output_tokens"),
+        "reasoning_tokens": None,
+        "total_duration_s": None,
+        "knob_note": None,
+    }
+
+
 def call_openai_sdk(client, model, prompt, kwargs):
     t0 = time.monotonic()
     resp = client.chat.completions.create(
@@ -290,6 +327,40 @@ def build_arms(keys):
         ("deepseek-pro-direct", "none", lambda p: call_openai_sdk(
             dsc, "deepseek-v4-pro", p, {"max_tokens": 16000})),
     ]
+
+    # Anthropic direct (2026-08-09, key added): resolves what the
+    # OpenRouter transport could not — what Opus 5 actually spends when
+    # the thinking config genuinely reaches it. The smoke probe's 400
+    # taught us the Claude 5 surface: thinking.type.enabled is NOT
+    # supported; the knob is thinking.type.adaptive + output_config.effort.
+    # adaptive-high is the instrument check now: if high effort thinks and
+    # adaptive-default doesn't, the zeros are the model's choice.
+    if "anthropic" in keys:
+        akey = keys["anthropic"]
+        for label, think_cfg, out_cfg in [
+            ("default", None, None),
+            ("adaptive", {"type": "adaptive"}, None),
+            ("adaptive-low", {"type": "adaptive"}, {"effort": "low"}),
+            ("adaptive-high", {"type": "adaptive"}, {"effort": "high"}),
+            ("disabled", {"type": "disabled"}, None),
+        ]:
+            groups.setdefault("anthropic", []).append(
+                ("opus-5-direct", label,
+                 lambda p, tc=think_cfg, oc=out_cfg: call_anthropic(
+                     akey, "claude-opus-5", p, tc, oc)))
+        # The article's second Claude arm: an old model with no adaptive
+        # layer, reported 19.7-42s / 1,769-4,095 tokens there.
+        groups["anthropic"].append(
+            ("haiku-4.5-direct", "default",
+             lambda p: call_anthropic(akey, "claude-haiku-4-5", p, None)))
+        # Default measured FAR faster than the article's 19.7-42s; their
+        # Haiku figure matches what old-style forced thinking would do,
+        # which this pre-adaptive model still supports.
+        groups["anthropic"].append(
+            ("haiku-4.5-direct", "enabled-8k",
+             lambda p: call_anthropic(
+                 akey, "claude-haiku-4-5", p,
+                 {"type": "enabled", "budget_tokens": 8000})))
 
     agc = OpenAI(api_key="unused", base_url="http://localhost:8765/v1",
                  timeout=TIMEOUT_S, max_retries=0)

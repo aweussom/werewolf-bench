@@ -76,8 +76,20 @@ inflates completion_tokens even if the text is hidden — it never did, and
 forced-enabled on Anthropic's own API essentially always thinks. So
 OpenRouter drops the thinking config on the floor for this model rather
 than rejecting it. The completion_tokens tell is the useful instrument:
-use it before trusting any proxy's reasoning knob. Resolving what Opus 5
-adaptive actually spends needs an Anthropic key and the direct API.
+use it before trusting any proxy's reasoning knob.
+
+**Update 2026-08-09 (Anthropic key added, direct probe run):** resolved.
+Anthropic's own API 400s on `thinking.type.enabled` for Opus 5 — the
+Claude 5 surface is `thinking.type.adaptive` + `output_config.effort` —
+so OpenRouter's HTTP 200 on `enabled` proves it transformed or dropped
+the field rather than forwarding it. Measured first-hand, Opus 5 spends
+zero thinking on this task in every config (default / adaptive /
+adaptive+effort low / adaptive+effort high / disabled, 15/15 correct,
+4.1–5.1s medians): the OpenRouter zeros were the model's real adaptive
+choice, reached by an untrustworthy route. Both halves of the original
+verdict survive: don't measure vendor knobs through a proxy, and expect
+per-generation surface changes (haiku-4.5 still takes `enabled` +
+budget; opus-5 rejects it).
 
 ## Using agentry as the Western small-model comparator
 

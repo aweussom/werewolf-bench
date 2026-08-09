@@ -12,7 +12,11 @@ Anthropic-native thinking fields through OpenRouter, 9 calls, 90 total.
 K3 probe, also 2026-08-09: Moonshot documents K3 thinking as always-on
 with a low/high/max effort knob (default max) and no think parameter, so
 the original boolean arms were mislabeled — 8 more variants (Ollama string
-levels + OpenRouter as a second provider), 24 calls, 114 total. Addendum rows in results.jsonl store the raw reply text;
+levels + OpenRouter as a second provider), 24 calls, 114 total.
+Anthropic-direct probe, 2026-08-09 (key added): claude-opus-5 through its
+own API on five thinking configs, plus claude-haiku-4-5 (the article's
+second Claude arm) at default and old-style forced thinking — 24 more
+calls, 138 total. Addendum rows in results.jsonl store the raw reply text;
 the first 60 do not (see TODONT.md). Providers ran in parallel threads;
 everything through the local Ollama daemon (cloud and local alike) ran
 strictly serial. Scoring was mechanical: valid JSON (lenient only about
@@ -31,13 +35,19 @@ thinking chars in the response — never what the request asked for.
 | glm-5.2 | off | 1.9 | 1.6–3.2 | 3/3 | 3/3 | 0 | – |
 | qwen-max | off | 2.2 | 2.0–2.9 | 3/3 | 3/3 | 0 | 0 |
 | kimi-k3 | off | 2.2 | 1.9–2.8 | 3/3 | 3/3 | 0 | – |
+| haiku-4.5-direct | default | 2.4 | 2.3–2.8 | 6/6 | 6/6 | 0 | – |
 | luna | high | 2.5 | 2.2–4.0 | 3/3 | 3/3 | 0 | 134 |
 | kimi-k2.6 | off | 2.9 | 1.6–10.1 | 2/3 | 2/3 | 0 | – |
 | kimi-k3-probe | think-low | 3.0 | 2.7–3.0 | 3/3 | 3/3 | 178 | – |
 | kimi-k3-or | low | 3.2 | 3.0–9.1 | 3/3 | 3/3 | 175 | 44 |
 | terra | low | 3.2 | 3.0–4.1 | 3/3 | 3/3 | 0 | 112 |
 | terra | high | 3.5 | 3.3–4.5 | 3/3 | 3/3 | 0 | 158 |
+| opus-5-direct | adaptive-low | 4.1 | 3.6–5.1 | 3/3 | 3/3 | 0 | – |
+| opus-5-direct | default | 4.8 | 4.3–4.8 | 3/3 | 3/3 | 0 | – |
+| opus-5-direct | adaptive | 4.9 | 4.6–5.8 | 3/3 | 3/3 | 0 | – |
+| opus-5-direct | disabled | 4.9 | 4.8–5.3 | 3/3 | 3/3 | 0 | – |
 | claude-opus-5 | off | 4.9 | 4.5–5.1 | 3/3 | 3/3 | 0 | 0 |
+| opus-5-direct | adaptive-high | 5.1 | 5.0–6.1 | 3/3 | 3/3 | 0 | – |
 | claude-opus-5 | default | 5.1 | 5.1–6.0 | 3/3 | 3/3 | 0 | 0 |
 | claude-opus-5-native | adaptive* | 5.1 | 4.6–16.2 | 3/3 | 3/3 | 0 | 0 |
 | gpt5-mini | low | 5.3 | 4.7–6.4 | 3/3 | 3/3 | 0 (not exposed) | 256 |
@@ -52,6 +62,7 @@ thinking chars in the response — never what the request asked for.
 | minimax-m3 | on | 14.7 | 7.8–15.9 | 3/3 | 3/3 | 10,096 | – |
 | kimi-k3-or | high | 16.4 | 6.6–33.8 | 3/3 | 3/3 | 5,485 | 1,377 |
 | kimi-k3-or | default | 17.8 | 7.8–23.0 | 3/3 | 3/3 | 7,078 | 1,795 |
+| haiku-4.5-direct | enabled-8k | 18.3 | 14.4–22.2 | 3/3 | 3/3 | 2,743 | – |
 | deepseek-pro-cloud | high* | 19.0 | 12.5–21.6 | 3/3 | 3/3 | 9,594 | – |
 | kimi-k3-probe | default | 19.4 | 17.6–48.0 | 3/3 | 3/3 | 5,481 | – |
 | qwen-max | high | 21.2 | 15.9–22.6 | 3/3 | 3/3 | 4,363 | 1,192 |
@@ -107,6 +118,15 @@ fine with thinking off.
   - claude-opus-5 via OpenRouter (article's exact headline model, added in
     the addendum): **5.1s median at default (adaptive)** — article said
     5.9–7.8s. Replicated, and it spent *zero* reasoning tokens doing it.
+    Confirmed first-hand 2026-08-09 on Anthropic's own API: 4.1–5.1s
+    medians and zero thinking blocks across all five configs, including
+    `thinking.type.adaptive` with `output_config.effort: high`.
+  - claude-haiku-4-5 (the article's second Claude arm, "too old" for
+    adaptive; they reported 19.7–42s at 1,769–4,095 tokens): **default
+    2.4s / 0 thinking, 6/6 correct**; with old-style forced thinking
+    (`enabled`, budget 8k) **18.3s median at 1,183–2,113 output tokens**
+    — squarely in the article's range. Their Haiku number was the forced
+    knob, not the model's age.
 
   So the 3–15x latency spread the article attributed to the models is,
   on this task, almost entirely the thinking budget — plus, for DeepSeek,
@@ -148,12 +168,18 @@ fine with thinking off.
   thinking as output tokens, so hidden reasoning would inflate
   completion_tokens; it didn't. Forced-enabled on Anthropic's own API
   essentially always emits a thinking block, so the parsimonious reading
-  is that **OpenRouter does not forward thinking config to Anthropic at
-  all** (accepted silently, never applied). All claude `*` rows mean
-  that: the knob never reached the model. Whether Opus 5's adaptive layer
-  would spend anything on this task is only measurable with an Anthropic
-  key — the article's own direct-API numbers (220–387 tokens total,
-  5.9–7.8s) suggest: almost nothing.
+  was that OpenRouter never forwarded the config. The 2026-08-09 direct
+  probe settled it on both ends. (1) Anthropic's API **rejects**
+  `thinking.type.enabled` for Opus 5 outright ("Use thinking.type.adaptive
+  and output_config.effort") — so OpenRouter's HTTP 200 on that config
+  proves it transformed or dropped it rather than passing it through.
+  (2) With the real Claude 5 knob applied first-hand — adaptive plus
+  effort low/high, plus default and disabled — **Opus 5 emitted zero
+  thinking blocks in all 15 runs** (4.1–5.1s medians, 107–226 output
+  tokens, 15/15 correct). The zeros were the model's genuine adaptive
+  choice after all, now measured on the vendor's own surface instead of
+  inferred. The `*` on the OpenRouter claude rows still stands: that
+  transport's knob never verifiably reached the model.
 - **kimi-k3's boolean knob was the wrong trigger — ours, not Ollama's,
   but the docs had to tell us** (probe 2026-08-09). Moonshot documents K3
   as thinking-always-on with top-level `reasoning_effort` low/high/max,
