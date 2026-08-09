@@ -6,7 +6,9 @@ timeout 300s, wall clock measured around the HTTP call. First pass: 20
 arm-variants, 60 calls. Addendum later the same evening, same prompt bytes:
 gpt-5-mini direct and gpt-5.6-terra (replacing the agentry relay arm as the
 Western comparators) and claude-opus-5 via OpenRouter — 7 more variants, 21
-calls, 81 total. Addendum rows in results.jsonl store the raw reply text;
+calls, 81 total. Probe 2026-08-09, prompted by the article author's
+question about `{type:'adaptive'}`: 3 more claude variants sending
+Anthropic-native thinking fields through OpenRouter, 9 calls, 90 total. Addendum rows in results.jsonl store the raw reply text;
 the first 60 do not (see TODONT.md). Providers ran in parallel threads;
 everything through the local Ollama daemon (cloud and local alike) ran
 strictly serial. Scoring was mechanical: valid JSON (lenient only about
@@ -31,8 +33,11 @@ thinking chars in the response — never what the request asked for.
 | terra | high | 3.5 | 3.3–4.5 | 3/3 | 3/3 | 0 | 158 |
 | claude-opus-5 | off | 4.9 | 4.5–5.1 | 3/3 | 3/3 | 0 | 0 |
 | claude-opus-5 | default | 5.1 | 5.1–6.0 | 3/3 | 3/3 | 0 | 0 |
+| claude-opus-5-native | adaptive* | 5.1 | 4.6–16.2 | 3/3 | 3/3 | 0 | 0 |
 | gpt5-mini | low | 5.3 | 4.7–6.4 | 3/3 | 3/3 | 0 (not exposed) | 256 |
 | claude-opus-5 | high* | 5.3 | 4.1–6.8 | 3/3 | 3/3 | 0 | 0 |
+| claude-opus-5-native | budget-8k* | 5.4 | 5.2–5.6 | 3/3 | 3/3 | 0 | 0 |
+| claude-opus-5-native | enabled-8k* | 5.6 | 4.2–8.6 | 3/3 | 3/3 | 0 | 0 |
 | glm-5.2 | on | 10.1 | 8.8–12.2 | 3/3 | 3/3 | 3,556 | – |
 | minimax-m3 | off* | 10.3 | 7.3–18.3 | 3/3 | 3/3 | 4,904 | – |
 | qwen-local | on | 10.4 | 8.3–11.2 | 3/3 | 3/3 | 9,107 | – |
@@ -116,11 +121,21 @@ fine with thinking off.
   arm's wall clock. Effort pinning, not provenance, makes a model slow.
 - **claude-opus-5 spent 0 reasoning tokens in every variant** — off,
   default, and effort=high alike (4.9/5.1/5.3s medians; usage reports
-  reasoning_tokens=0). Either Opus 5's adaptive layer decides this task
-  needs none even when offered a high budget, or OpenRouter did not
-  forward the reasoning config to Anthropic — indistinguishable through
-  this transport, so the high variant carries a `*`. Whichever it is, the
-  article's Claude numbers are what a no-thinking pass looks like.
+  reasoning_tokens=0). The 2026-08-09 probe (prompted by the article
+  author asking whether we used native `{type:'adaptive'}`) resolved the
+  ambiguity: passing Anthropic-native `thinking: {type: adaptive}` and
+  even a FORCED `{type: enabled, budget_tokens: 8000}` through OpenRouter
+  changed nothing — 138–284 completion tokens on the full prompt, 21 on
+  the smoke prompt, identical to the no-thinking profile. Anthropic bills
+  thinking as output tokens, so hidden reasoning would inflate
+  completion_tokens; it didn't. Forced-enabled on Anthropic's own API
+  essentially always emits a thinking block, so the parsimonious reading
+  is that **OpenRouter does not forward thinking config to Anthropic at
+  all** (accepted silently, never applied). All claude `*` rows mean
+  that: the knob never reached the model. Whether Opus 5's adaptive layer
+  would spend anything on this task is only measurable with an Anthropic
+  key — the article's own direct-API numbers (220–387 tokens total,
+  5.9–7.8s) suggest: almost nothing.
 - Honorable mentions: glm-5.2, kimi-k3, kimi-k2.6, qwen-max and local
   qwen3.6 all honored thinking-off cleanly (0 chars).
 

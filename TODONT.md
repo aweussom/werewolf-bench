@@ -41,6 +41,24 @@ which means it will be re-run instead — the exact cost dating is meant to
 avoid. 60 replies at ~1–4k chars is ~200 KB; store them. If this bench is
 ever re-run, add a `response` field (or a `replies/` dir) first.
 
+## Measuring Anthropic thinking behaviour through OpenRouter
+
+**Tried:** claude-opus-5 via OpenRouter with the normalized `reasoning`
+field (enabled:false / effort:high), then a probe (2026-08-09) with
+Anthropic-native `thinking: {type: adaptive}` and a forced
+`{type: enabled, budget_tokens: 8000}` passed as extra body.
+**Verdict:** cannot be done. Every combination was accepted silently and
+produced zero reasoning tokens and a completion_tokens profile identical
+to no-thinking (21 tokens on the smoke prompt, 138–284 on the full one,
+across all nine probe calls).
+**Why not:** Anthropic bills thinking as output tokens, so real thinking
+inflates completion_tokens even if the text is hidden — it never did, and
+forced-enabled on Anthropic's own API essentially always thinks. So
+OpenRouter drops the thinking config on the floor for this model rather
+than rejecting it. The completion_tokens tell is the useful instrument:
+use it before trusting any proxy's reasoning knob. Resolving what Opus 5
+adaptive actually spends needs an Anthropic key and the direct API.
+
 ## Using agentry as the Western small-model comparator
 
 **Tried:** an `agentry` arm (local relay on :8765, gpt-5-mini, reasoning

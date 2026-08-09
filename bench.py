@@ -194,6 +194,27 @@ def build_arms(keys):
             {"max_tokens": 16000,
              "extra_body": {"reasoning": {"effort": "high"}}})),
     ]
+    # Probe arm (2026-08-09, prompted by the article author's question):
+    # same model, Anthropic-NATIVE thinking fields passed through OpenRouter
+    # instead of the normalized `reasoning` field. enabled-8k is the
+    # instrument check: it forces old-style budget thinking, so reasoning
+    # tokens appearing there proves passthrough + usage reporting work, and
+    # zeros in the other variants are then the model's own choice.
+    groups["openrouter"] += [
+        ("claude-opus-5-native", "adaptive", lambda p: call_openai_sdk(
+            orc, "anthropic/claude-opus-5", p,
+            {"max_tokens": 16000,
+             "extra_body": {"thinking": {"type": "adaptive"}}})),
+        ("claude-opus-5-native", "enabled-8k", lambda p: call_openai_sdk(
+            orc, "anthropic/claude-opus-5", p,
+            {"max_tokens": 16000,
+             "extra_body": {"thinking": {"type": "enabled",
+                                         "budget_tokens": 8000}}})),
+        ("claude-opus-5-native", "budget-8k", lambda p: call_openai_sdk(
+            orc, "anthropic/claude-opus-5", p,
+            {"max_tokens": 16000,
+             "extra_body": {"reasoning": {"max_tokens": 8000}}})),
+    ]
 
     # Luna: NO temperature, NO service_tier=flex (latency test; deliberate
     # deviation from models.ini, noted in RESULTS.md).
