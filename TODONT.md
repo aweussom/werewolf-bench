@@ -41,6 +41,26 @@ which means it will be re-run instead — the exact cost dating is meant to
 avoid. 60 replies at ~1–4k chars is ~200 KB; store them. If this bench is
 ever re-run, add a `response` field (or a `replies/` dir) first.
 
+## Sending boolean `think` to kimi-k3 and calling the arms on/off
+
+**Tried:** first full run (2026-08-08) labeled kimi-k3 arms `off`
+(`think:false`) and `on` (`think:true`), by analogy with the other Ollama
+arms.
+**Verdict:** wrong trigger, mislabeled arms — caught 2026-08-09 after
+reading Moonshot's docs (platform.kimi.ai, Kimi-K3 GitHub README).
+**Why not:** K3 has NO think parameter and thinking cannot be disabled;
+the vendor knob is top-level `reasoning_effort` low/high/max, default
+max. Ollama silently accepts booleans anyway: `true` lands near the
+default/max region and `false` force-suppresses thinking entirely — a
+mode Moonshot's own API cannot produce (0 chars measured, presumably a
+template-level empty think block against the open weights). The probe
+(string levels on Ollama + `moonshotai/kimi-k3` on OpenRouter, 24 calls,
+24/24 correct) mapped the real knob: low ≈ 3s on both transports, max ≈
+default ≈ 17.8–22.1s medians. Lesson: a transport accepting a knob
+proves nothing about the vendor's control surface — check the vendor's
+docs BEFORE labeling arms, not after. (Ollama's own thinking docs don't
+mention K3 at all; the vendor docs are the authority.)
+
 ## Measuring Anthropic thinking behaviour through OpenRouter
 
 **Tried:** claude-opus-5 via OpenRouter with the normalized `reasoning`

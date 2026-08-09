@@ -165,6 +165,16 @@ def build_arms(keys):
         for label, fn in ollama_arm(model, variants):
             groups["ollama"].append((arm, label, fn))
 
+    # Probe arm (2026-08-09): Moonshot documents K3 as thinking-ALWAYS-ON
+    # with a low/high/max reasoning_effort knob (default max) and NO think
+    # parameter — yet Ollama accepted our booleans. Map out what Ollama's
+    # think field actually does for this model.
+    for label, think in [("think-low", "low"), ("think-high", "high"),
+                         ("think-max", "max"), ("default", None)]:
+        groups["ollama"].append(
+            ("kimi-k3-probe", label,
+             lambda p, th=think: call_ollama("kimi-k3:cloud", p, th)))
+
     orc = OpenAI(api_key=keys["openrouter"],
                  base_url="https://openrouter.ai/api/v1",
                  timeout=TIMEOUT_S, max_retries=0)
@@ -194,6 +204,29 @@ def build_arms(keys):
             {"max_tokens": 16000,
              "extra_body": {"reasoning": {"effort": "high"}}})),
     ]
+    # Second K3 provider (2026-08-09): the article measured Moonshot's
+    # surface; OpenRouter is the nearest we can get without a Moonshot key.
+    # "default" sends no reasoning fields = vendor default (documented:
+    # effort max). max-native passes Moonshot's top-level reasoning_effort
+    # through untranslated — the Anthropic probe taught us to verify via
+    # completion_tokens whether passthrough happens at all.
+    groups["openrouter"] += [
+        ("kimi-k3-or", "default", lambda p: call_openai_sdk(
+            orc, "moonshotai/kimi-k3", p, {"max_tokens": 16000})),
+        ("kimi-k3-or", "low", lambda p: call_openai_sdk(
+            orc, "moonshotai/kimi-k3", p,
+            {"max_tokens": 16000,
+             "extra_body": {"reasoning": {"effort": "low"}}})),
+        ("kimi-k3-or", "high", lambda p: call_openai_sdk(
+            orc, "moonshotai/kimi-k3", p,
+            {"max_tokens": 16000,
+             "extra_body": {"reasoning": {"effort": "high"}}})),
+        ("kimi-k3-or", "max-native", lambda p: call_openai_sdk(
+            orc, "moonshotai/kimi-k3", p,
+            {"max_tokens": 16000,
+             "extra_body": {"reasoning_effort": "max"}})),
+    ]
+
     # Probe arm (2026-08-09, prompted by the article author's question):
     # same model, Anthropic-NATIVE thinking fields passed through OpenRouter
     # instead of the normalized `reasoning` field. enabled-8k is the

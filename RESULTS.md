@@ -8,7 +8,11 @@ gpt-5-mini direct and gpt-5.6-terra (replacing the agentry relay arm as the
 Western comparators) and claude-opus-5 via OpenRouter — 7 more variants, 21
 calls, 81 total. Probe 2026-08-09, prompted by the article author's
 question about `{type:'adaptive'}`: 3 more claude variants sending
-Anthropic-native thinking fields through OpenRouter, 9 calls, 90 total. Addendum rows in results.jsonl store the raw reply text;
+Anthropic-native thinking fields through OpenRouter, 9 calls, 90 total.
+K3 probe, also 2026-08-09: Moonshot documents K3 thinking as always-on
+with a low/high/max effort knob (default max) and no think parameter, so
+the original boolean arms were mislabeled — 8 more variants (Ollama string
+levels + OpenRouter as a second provider), 24 calls, 114 total. Addendum rows in results.jsonl store the raw reply text;
 the first 60 do not (see TODONT.md). Providers ran in parallel threads;
 everything through the local Ollama daemon (cloud and local alike) ran
 strictly serial. Scoring was mechanical: valid JSON (lenient only about
@@ -29,6 +33,8 @@ thinking chars in the response — never what the request asked for.
 | kimi-k3 | off | 2.2 | 1.9–2.8 | 3/3 | 3/3 | 0 | – |
 | luna | high | 2.5 | 2.2–4.0 | 3/3 | 3/3 | 0 | 134 |
 | kimi-k2.6 | off | 2.9 | 1.6–10.1 | 2/3 | 2/3 | 0 | – |
+| kimi-k3-probe | think-low | 3.0 | 2.7–3.0 | 3/3 | 3/3 | 178 | – |
+| kimi-k3-or | low | 3.2 | 3.0–9.1 | 3/3 | 3/3 | 175 | 44 |
 | terra | low | 3.2 | 3.0–4.1 | 3/3 | 3/3 | 0 | 112 |
 | terra | high | 3.5 | 3.3–4.5 | 3/3 | 3/3 | 0 | 158 |
 | claude-opus-5 | off | 4.9 | 4.5–5.1 | 3/3 | 3/3 | 0 | 0 |
@@ -38,12 +44,18 @@ thinking chars in the response — never what the request asked for.
 | claude-opus-5 | high* | 5.3 | 4.1–6.8 | 3/3 | 3/3 | 0 | 0 |
 | claude-opus-5-native | budget-8k* | 5.4 | 5.2–5.6 | 3/3 | 3/3 | 0 | 0 |
 | claude-opus-5-native | enabled-8k* | 5.6 | 4.2–8.6 | 3/3 | 3/3 | 0 | 0 |
+| kimi-k3-or | max-native | 9.8 | 7.3–27.3 | 3/3 | 3/3 | 4,111 | 1,046 |
 | glm-5.2 | on | 10.1 | 8.8–12.2 | 3/3 | 3/3 | 3,556 | – |
 | minimax-m3 | off* | 10.3 | 7.3–18.3 | 3/3 | 3/3 | 4,904 | – |
 | qwen-local | on | 10.4 | 8.3–11.2 | 3/3 | 3/3 | 9,107 | – |
+| kimi-k3-probe | think-high | 10.6 | 9.0–44.8 | 3/3 | 3/3 | 2,591 | – |
 | minimax-m3 | on | 14.7 | 7.8–15.9 | 3/3 | 3/3 | 10,096 | – |
+| kimi-k3-or | high | 16.4 | 6.6–33.8 | 3/3 | 3/3 | 5,485 | 1,377 |
+| kimi-k3-or | default | 17.8 | 7.8–23.0 | 3/3 | 3/3 | 7,078 | 1,795 |
 | deepseek-pro-cloud | high* | 19.0 | 12.5–21.6 | 3/3 | 3/3 | 9,594 | – |
+| kimi-k3-probe | default | 19.4 | 17.6–48.0 | 3/3 | 3/3 | 5,481 | – |
 | qwen-max | high | 21.2 | 15.9–22.6 | 3/3 | 3/3 | 4,363 | 1,192 |
+| kimi-k3-probe | think-max | 22.1 | 21.1–40.3 | 3/3 | 3/3 | 5,900 | – |
 | kimi-k3 | on | 23.6 | 19.8–44.7 | 3/3 | 3/3 | 5,324 | – |
 | deepseek-pro-cloud | low* | 25.6 | 22.3–35.8 | 3/3 | 3/3 | 16,141 | – |
 | agentry | server-high | 38.0 | 37.8–50.5 | 3/3 | 3/3 | 0 (not exposed) | – |
@@ -79,7 +91,13 @@ fine with thinking off.
 - **The article's numbers reproduce only with thinking on.** Same models,
   thinking on vs off, against the article's reported latencies:
   - kimi-k3 (article's exact K3 model): **23.6s on / 2.2s off** — article
-    said 29–34s.
+    said 29–34s. The 2026-08-09 probe sharpened this: Moonshot's actual
+    knob is `reasoning_effort` low/high/max (default max, no off switch),
+    and at default/max our medians were 17.8–22.1s across two transports
+    (single runs up to 48s) — the article's range is what default effort
+    looks like. At the vendor-sanctioned `low`, K3 votes in ~3s, 6/6
+    correct on both transports. The 2.2s "off" is an Ollama-only mode
+    that Moonshot's own API cannot produce (see below).
   - qwen3.7-max via OpenRouter (article had 3.8 Max): **21.2s high / 2.2s
     off** — article said 25–27s with thinking capped at 1,024.
   - minimax-m3 (article's exact model): **14.7s on / 10.3s "off"** — but
@@ -136,8 +154,28 @@ fine with thinking off.
   would spend anything on this task is only measurable with an Anthropic
   key — the article's own direct-API numbers (220–387 tokens total,
   5.9–7.8s) suggest: almost nothing.
-- Honorable mentions: glm-5.2, kimi-k3, kimi-k2.6, qwen-max and local
-  qwen3.6 all honored thinking-off cleanly (0 chars).
+- **kimi-k3's boolean knob was the wrong trigger — ours, not Ollama's,
+  but the docs had to tell us** (probe 2026-08-09). Moonshot documents K3
+  as thinking-always-on with top-level `reasoning_effort` low/high/max,
+  default max, and NO think parameter. Ollama nonetheless accepts
+  booleans AND strings: string levels map onto the vendor knob (low →
+  ~180 chars / 3.0s; max → 5.9k / 22.1s; no field → 5.5k / 19.4s ≈ max,
+  matching the vendor default), while `think:false` produces genuinely
+  zero thinking — a mode that does not exist on Moonshot's surface,
+  presumably a template-level forced-empty think block against the open
+  weights. The 2.2s/0-chars rows are real measurements of a
+  configuration only Ollama offers. OpenRouter (`moonshotai/kimi-k3`)
+  agreed with Ollama on everything the vendor supports: default ≈
+  max-native (17.8/9.8s medians), effort low ≈ 3.2s, and it forwards the
+  knob faithfully (unlike for Anthropic). Run-to-run spread at
+  default/max effort is huge on both transports (7–48s) — effort sets a
+  ceiling, and the model varies wildly beneath it.
+- Honorable mentions: glm-5.2, kimi-k2.6, qwen-max and local qwen3.6 all
+  honored thinking-off cleanly (0 chars). kimi-k3 is struck from this
+  list — its "off" worked, but the mode is Ollama's invention, not the
+  vendor's knob (see above). kimi-k2.6 remains legitimate: Moonshot
+  documents `thinking.type: disabled` for K2.6, so an off switch really
+  exists for that model.
 
 ## Host ≠ model
 
